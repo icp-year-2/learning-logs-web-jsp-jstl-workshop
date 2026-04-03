@@ -169,7 +169,7 @@ learning-logs-web-jsp-jstl-workshop/
 |---|-------|---------------|-------------------|
 | 1 | Add fmt Taglib Directive | `<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>` | Tutorial TODO 1 |
 | 2 | Display Entry Count | `${entries.size()}` in the navbar title | Tutorial TODO 3 |
-| 3 | XSS-Safe Topic Name (The Fix!) | `<c:out value="${topic.name}" />` replacing raw `${topic.name}` | Tutorial TODO 4 |
+| 3 | XSS-Safe Topic Name + Search Keyword (The Fix!) | `<c:out>` for `${topic.name}` and `${searchKeyword}` | Tutorial TODO 4 |
 | 4 | Format Dates + XSS-Safe Entry Fields | `<fmt:formatDate>` for dates + `<c:out>` for title, text, link | Tutorial TODOs 2 + 4 |
 
 ### Add/Edit Entry Page (`WEB-INF/views/entry-add-edit.jsp`)
@@ -250,6 +250,7 @@ After this workshop, every user-facing value in the app is protected:
 | `${entry.image}` | entry-add-edit | Stored XSS | `<c:out value='${entry.image}' />` |
 | `${param.username}` | register, login | Reflected XSS | `<c:out value='${param.username}' />` |
 | `${param.email}` | register | Reflected XSS | `<c:out value='${param.email}' />` |
+| `${searchKeyword}` | entry-list, topic-list | Reflected XSS | `<c:out value='${searchKeyword}' />` |
 | `${error}` | all form pages | Depends on source | `<c:out value="${error}" />` |
 
 ---
@@ -350,7 +351,7 @@ mvn clean package cargo:run
 ### Entry List Page
 - [ ] **TODO 1** — entry-list.jsp: Add `<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>`
 - [ ] **TODO 2** — entry-list.jsp: Show entry count with `${entries.size()}`
-- [ ] **TODO 3** — entry-list.jsp: Use `<c:out value="${topic.name}" />` — **THE XSS FIX**
+- [ ] **TODO 3** — entry-list.jsp: Use `<c:out>` for `${topic.name}` and `${searchKeyword}` — **THE XSS FIX**
 - [ ] **TODO 4** — entry-list.jsp: Format dates with `<fmt:formatDate>` + `<c:out>` for title, text, link
 
 ### Add/Edit Entry Page
