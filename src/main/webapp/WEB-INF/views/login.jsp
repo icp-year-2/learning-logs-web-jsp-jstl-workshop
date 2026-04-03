@@ -84,11 +84,11 @@
           <h2>Login</h2>
 
           <c:if test="${not empty error}">
-            <p class="error"><c:out value="${error}" /></p>
+            <p class="error">${error}</p>
           </c:if>
 
           <input type="text" name="username" placeholder="Username"
-                 value="<c:out value='${param.username}' default='' />" required />
+                 value="${param.username}" required />
           <input type="password" name="password" placeholder="Password" required />
 
           <button type="submit">Login</button>

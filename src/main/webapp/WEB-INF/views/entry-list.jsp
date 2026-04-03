@@ -22,7 +22,6 @@
      ============================================================ --%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -77,7 +76,7 @@
       <nav class="navbar">
         <ul>
           <li><a href="${pageContext.request.contextPath}/topic">&lt; Back (Topics)</a></li>
-          <li><p>Entries List (${entries.size()})</p></li>
+          <li><p>Entries List</p></li>
           <li><a href="${pageContext.request.contextPath}/entry?action=new&topicid=${topic.id}">+New Entry</a></li>
         </ul>
       </nav>
@@ -129,7 +128,7 @@
           </form>
         </div>
 
-        <h2 class="topic-title"><c:out value="${topic.name}" /></h2>
+        <h2 class="topic-title">${topic.name}</h2>
 
         <div class="entry-grid">
           <%-- ============================================================
@@ -199,19 +198,16 @@
             <div class="entry-card">
               <div class="entry-header">
                 <div>
-                  <h3><c:out value="${entry.title}" /></h3>
-                  <p class="date">Date:
-                    <fmt:formatDate value="${entry.createdAt}"
-                      pattern="MMM d, yyyy" />
-                  </p>
+                  <h3>${entry.title}</h3>
+                  <p class="date">Date: ${entry.createdAt}</p>
                 </div>
                 <div class="photo">Photo</div>
               </div>
 
-              <p class="entry-text"><c:out value="${entry.text}" /></p>
+              <p class="entry-text">${entry.text}</p>
 
               <p class="link">
-                Link: <a href="${entry.link}"><c:out value="${entry.link}" /></a>
+                Link: <a href="${entry.link}">${entry.link}</a>
               </p>
 
               <div class="entry-actions">

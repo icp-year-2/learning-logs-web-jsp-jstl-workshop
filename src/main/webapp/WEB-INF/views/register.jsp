@@ -105,13 +105,13 @@
           <h2>Register</h2>
 
           <c:if test="${not empty error}">
-            <p class="error"><c:out value="${error}" /></p>
+            <p class="error">${error}</p>
           </c:if>
 
           <input type="text" name="username" placeholder="Username"
-                 value="<c:out value='${param.username}' default='' />" required />
+                 value="${param.username}" required />
           <input type="email" name="email" placeholder="Email"
-                 value="<c:out value='${param.email}' default='' />" required />
+                 value="${param.email}" required />
           <input type="password" name="password" placeholder="Password" required />
           <input type="password" name="cpassword" placeholder="Confirm Password" required />
 

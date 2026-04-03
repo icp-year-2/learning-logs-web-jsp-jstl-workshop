@@ -99,21 +99,12 @@
                </c:choose>
            ============================================================ --%>
       <main class="content">
-        <h2 class="topic-title"><c:out value="${topic.name}" /></h2>
+        <h2 class="topic-title">${topic.name}</h2>
 
         <div class="form-card">
-          <c:choose>
-            <c:when test="${not empty error}">
-              <p style="color: red; text-align: center; padding: 5px;">
-                <c:out value="${error}" />
-              </p>
-            </c:when>
-            <c:when test="${not empty success}">
-              <p style="color: green; text-align: center; padding: 5px;">
-                <c:out value="${success}" />
-              </p>
-            </c:when>
-          </c:choose>
+          <c:if test="${not empty error}">
+            <p style="color: red; text-align: center; padding: 5px;">${error}</p>
+          </c:if>
           <%-- ============================================================
                TODO 6: Use c:out for Pre-filled Form Values
                ============================================================
@@ -199,25 +190,25 @@
             <div class="form-row">
               <label for="title">Title:</label>
               <input type="text" id="title" name="title" placeholder="Title"
-                     value="<c:out value='${entry.title}' default='' />" />
+                     value="${empty entry ? '' : entry.title}" />
             </div>
 
             <div class="form-row">
               <label for="text">Description:</label>
               <textarea id="text" name="text" rows="4"
-                placeholder="Description"><c:out value="${entry.text}" default="" /></textarea>
+                placeholder="Description">${empty entry ? '' : entry.text}</textarea>
             </div>
 
             <div class="form-row">
               <label for="link">Link:</label>
               <input type="text" id="link" name="link" placeholder="Link URL"
-                     value="<c:out value='${entry.link}' default='' />" />
+                     value="${empty entry ? '' : entry.link}" />
             </div>
 
             <div class="form-row">
               <label for="image">Image:</label>
               <input type="text" id="image" name="image" placeholder="Image URL"
-                     value="<c:out value='${entry.image}' default='' />" />
+                     value="${empty entry ? '' : entry.image}" />
             </div>
 
             <div class="form-actions">
