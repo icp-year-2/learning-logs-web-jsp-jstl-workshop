@@ -108,6 +108,16 @@
            NOW you're fixing it. After this change, the same data
            will be safe on BOTH pages.
 
+           ALSO: The search bar has a similar issue — the search
+           keyword value uses raw ${searchKeyword} which could be
+           exploited. Fix it too:
+
+             Currently:
+               value="${searchKeyword}"
+
+             Change to:
+               value="<c:out value='${searchKeyword}' default='' />"
+
            CONCEPT: This demonstrates a critical security lesson:
            c:out must be applied EVERYWHERE user data is displayed,
            not just on one page. The same data (topic.name) was safe
@@ -115,6 +125,9 @@
            outputs data independently.
 
            The complete code:
+
+             <input type="text" name="search" placeholder="Search..."
+                    value="<c:out value='${searchKeyword}' default='' />" />
 
              <h2 class="topic-title"><c:out value="${topic.name}" /></h2>
            ============================================================ --%>
@@ -124,7 +137,7 @@
             <input type="hidden" name="action" value="search" />
             <input type="hidden" name="topicid" value="${topic.id}" />
             <label for="search">Entry: </label>
-            <input type="text" name="search" placeholder="Search..." value="${searchKeyword}" />
+            <input type="text" name="search" placeholder="Search..." value="<c:out value='${searchKeyword}' default='' />" />
             <button type="submit">SEARCH</button>
           </form>
         </div>
