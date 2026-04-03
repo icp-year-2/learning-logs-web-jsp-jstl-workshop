@@ -100,7 +100,7 @@
           <form action="${pageContext.request.contextPath}/topic" method="get">
             <input type="hidden" name="action" value="search" />
             <label for="search">Topic: </label>
-            <input type="text" name="search" placeholder="Search..." value="${searchKeyword}" />
+            <input type="text" name="search" placeholder="Search..." value="<c:out value='${searchKeyword}' default='' />" />
             <button type="submit">SEARCH</button>
           </form>
         </div>
